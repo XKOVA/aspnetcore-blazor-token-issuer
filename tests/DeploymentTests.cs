@@ -13,8 +13,14 @@ internal static class DeploymentTests
         var safe = "0x" + new string('1', 40);
         SafeQueue Queue(bool truncated, bool gap) => new()
         {
-            SafeAddress = safe, ChainId = chain, OnChainSafeNonce = 0, ConsumedSafeNonceFloor = 0,
-            NextSafeNonce = gap ? 1 : 0, Truncated = truncated, Operations = [], Transfers = [],
+            SafeAddress = safe,
+            ChainId = chain,
+            OnChainSafeNonce = 0,
+            ConsumedSafeNonceFloor = 0,
+            NextSafeNonce = gap ? 1 : 0,
+            Truncated = truncated,
+            Operations = [],
+            Transfers = [],
             UnreservedSafeNonces = gap ? [0] : []
         };
         Product.RequireClearQueue(Queue(false, false));
