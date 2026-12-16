@@ -1,0 +1,105 @@
+// Each chapter names a focus target and explains the current task. No callbacks.
+export const chapters = {
+  ownerA: [
+    '#actor',
+    'Separate Proposal and Approval',
+    'The first approval belongs to a Safe owner. The operator cannot supply that signature.',
+    'Choose Owner A under Preview Role. Check the saved operation before signing.',
+  ],
+  ownerB: [
+    '#actor',
+    'Collect the Second Approval',
+    'The current approval counts once. Another owner must review the same operation.',
+    'Choose Owner B under Preview Role.',
+  ],
+  sign: [
+    '[data-tour-id="sign"]',
+    'Review as a Safe Owner',
+    'Each owner independently checks the saved operation and Safe nonce. A duplicate signature cannot satisfy quorum.',
+    'Check the review and choose Simulate Owner Signature if the terms match.',
+  ],
+  clear: [
+    '[data-tour-id="clear"]',
+    'Resolve a Blocked Nonce',
+    'An earlier proposal is using this Safe nonce. Inspect the Safe Queue to identify what is waiting.',
+    'Cancel the earlier simulated operation before continuing.',
+  ],
+  login: [
+    '[data-tour-id="login"]',
+    'Follow a Token From Deployment to Transfer',
+    'The administrator manages issuance with the Safe. A holder controls the final transfer.',
+    'Choose Start Preview to begin as the administrator.',
+  ],
+  admin: [
+    '#actor',
+    'Return to Administration',
+    'Each governed change starts with an administrator and requires independent approvals.',
+    'Choose Administrator under Preview Role.',
+  ],
+  deploy: [
+    '[data-tour-id="deploy"]',
+    'Deploy the Token',
+    'Start with a fictional token and a two-owner Safe. Deployment establishes the asset before any units exist.',
+    'Choose Deploy Token to propose deployment.',
+  ],
+  attach: [
+    '[data-tour-id="attach"]',
+    'Attach the Access Registry',
+    'A registry determines which holders can use this token. Confirm attachment before allowlisting.',
+    'Choose Attach Access Registry.',
+  ],
+  allow: [
+    '[data-tour-id="allow"]',
+    'Allow Both Holders',
+    'Alice receives the mint and sends to Bob. Both addresses must be eligible.',
+    'Choose Allow Alice and Bob.',
+  ],
+  mint: [
+    '[data-tour-id="mint"]',
+    'Issue Units to Alice',
+    'Minting increases supply. Alice will receive the amount that both Safe owners approve.',
+    'Review the amount and choose Mint to Alice.',
+  ],
+  resume: [
+    '[data-tour-id="resume"]',
+    'Resume Token Activity',
+    'Minting and transfers are paused until the owners approve a resume request.',
+    'Choose Resume Token.',
+  ],
+  alice: [
+    '#actor',
+    'Switch to the Holder',
+    'Alice controls the units in her wallet. The administrator cannot authorize her personal transfer.',
+    'Choose Alice under Preview Role.',
+  ],
+  transfer: [
+    '[data-tour-id="transfer"]',
+    'Review Alice’s Transfer',
+    'Sending existing units to Bob changes their balances while preserving total supply.',
+    'Check the amount against Alice’s balance and choose Review Transfer to Bob.',
+  ],
+  holder: [
+    '[data-tour-id="sign"]',
+    'Sign as Alice',
+    'The holder signs the reviewed amount and recipient independently of the Safe.',
+    'Choose Simulate Holder Signature.',
+  ],
+  read: [
+    '[data-tour-id="read"]',
+    'Verify the Operation',
+    'A signature does not establish the final token state. Check the saved operation for confirmation.',
+    'Choose Check Confirmation and inspect the updated balances or status.',
+  ],
+  receipt: [
+    '[data-tour-id="receipt"]',
+    'Read the Confirmed Receipt',
+    'Compare Alice’s and Bob’s balances against the unchanged total supply.',
+    'Open the receipt to verify the recorded result.',
+  ],
+  finish: [
+    '[data-tour-id="close"]',
+    'Verify the Outcome',
+    'Inspect the confirmed details in this synthetic receipt. No real funds moved.',
+    'Finish the tour, then close the receipt when you are ready.',
+  ],
+};

@@ -1,0 +1,21 @@
+@page "/"
+@inject TokenIssuer.Infrastructure.WalletMode Mode
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <title>TokenIssuer · XKOVA</title>
+    <link rel="stylesheet" href="@Assets["wallet.css"]" />
+    @if(!Mode.Sandbox && !Mode.Holder){ <link rel="stylesheet" href="@Assets["guide.css"]" /> }
+</head>
+<body>
+    @if(!Mode.Sandbox && !Mode.Holder){ <div id="preview-guide"></div> }
+    @if(Mode.Holder){ <HolderWallet @rendermode="InteractiveServer" /> }
+    else if(Mode.Sandbox){ <Sandbox @rendermode="InteractiveServer" /> }
+    else { <Preview @rendermode="InteractiveServer" /> }
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    @if(!Mode.Sandbox && !Mode.Holder){ <footer class="guide-footer"><a href="/guide-notices.txt" target="_blank" rel="noopener">Tour Licenses</a></footer> <script type="module" src="@Assets["guide.js"]"></script> }
+</body>
+</html>
